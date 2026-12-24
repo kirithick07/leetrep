@@ -1,10 +1,16 @@
 class Solution {
+     Queue<Integer> q=new LinkedList<>();
     public int findTheWinner(int n, int k) {
-        int ans=0;
-
-        for(int i=2;i<=n;i++){
-            ans=(ans+k)%i;
+       
+       for(int i=1;i<=n;i++){
+        q.offer(i);
+       }
+       while(q.size()>1){
+        for(int i=1;i<=k-1;i++){
+            q.offer(q.poll());
         }
-        return ans+1;
+        q.poll();
+       }
+       return q.peek();
     }
 }
